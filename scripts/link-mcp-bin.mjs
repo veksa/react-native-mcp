@@ -38,5 +38,22 @@ const relativeTarget = path.relative(path.dirname(linkPath), target);
 try {
   fs.symlinkSync(relativeTarget, linkPath);
 } catch (e) {
-  if (e.code !== 'EEXIST') throw e;
+  if (e.code === 'EEXIST') {
+    // 이미 링크가 있으면 그대로 사용
+  } else if (e.code === 'EPERM' || e.code === 'EACCES') {
+    // win32: 개발자 모드/관리자 권한이 없으면 symlink 불가 → hard link로 대체.
+    // 링크 생성에 실패해도 설치 전체를 중단시키지 않는다.
+    try {
+      fs.linkSync(target, linkPath);
+    } catch (linkErr) {
+      if (linkErr.code !== 'EEXIST') {
+        console.warn(
+          `[link-mcp-bin] bin 링크를 만들지 못했습니다 (${e.code}/${linkErr.code}). ` +
+            'npx 대신 node node_modules/@ohah/react-native-mcp-server/dist/index.js 로 실행하세요.'
+        );
+      }
+    }
+  } else {
+    throw e;
+  }
 }
