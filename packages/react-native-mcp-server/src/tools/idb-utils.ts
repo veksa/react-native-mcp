@@ -42,7 +42,7 @@ export async function listIdbTargets(): Promise<IdbTarget[]> {
   const buf = await runCommand('idb', ['list-targets', '--json'], { timeoutMs: 10000 });
   const lines = buf
     .toString('utf8')
-    .split('\n')
+    .split(/\r?\n/)
     .filter((l) => l.trim().length > 0);
   const targets: IdbTarget[] = [];
   for (const line of lines) {

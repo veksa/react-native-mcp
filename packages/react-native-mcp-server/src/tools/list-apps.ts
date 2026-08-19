@@ -64,7 +64,7 @@ export function registerListApps(server: McpServer): void {
             timeoutMs: LIST_APPS_TIMEOUT_MS,
           });
           const apps: ListAppItem[] = [];
-          for (const line of out.split('\n')) {
+          for (const line of out.split(/\r?\n/)) {
             const trimmed = line.trim();
             if (!trimmed) continue;
             try {
@@ -92,7 +92,7 @@ export function registerListApps(server: McpServer): void {
             timeoutMs: LIST_APPS_TIMEOUT_MS,
           });
           const apps: ListAppItem[] = out
-            .split('\n')
+            .split(/\r?\n/)
             .map((line) => {
               const pkg = line.startsWith('package:') ? line.slice(8).trim() : line.trim();
               return pkg ? { id: pkg } : null;

@@ -262,7 +262,7 @@ if (adbOk) {
   const adbDevicesRaw = getCommandOutput('adb devices');
   if (adbDevicesRaw) {
     const deviceLines = adbDevicesRaw
-      .split('\n')
+      .split(/\r?\n/)
       .slice(1)
       .filter((l) => l.trim() && l.includes('\t'));
     const emulators = deviceLines.filter((l) => l.includes('emulator'));

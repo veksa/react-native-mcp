@@ -42,7 +42,7 @@ export async function listAdbDevices(): Promise<AdbDevice[]> {
   const buf = await runCommand('adb', ['devices', '-l'], { timeoutMs: 10000 });
   const lines = buf
     .toString('utf8')
-    .split('\n')
+    .split(/\r?\n/)
     .filter((l) => l.trim().length > 0);
 
   const devices: AdbDevice[] = [];
