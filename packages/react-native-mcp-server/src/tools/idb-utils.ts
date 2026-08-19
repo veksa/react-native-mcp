@@ -3,7 +3,7 @@
  * UDID 자동 해석, idb 설치 확인, 명령 실행 래퍼.
  */
 
-import { runCommand } from './run-command.js';
+import { runCommand, WHICH_COMMAND } from './run-command.js';
 
 /* ─── idb 타겟 (list-targets --json NDJSON 한 줄) ─── */
 
@@ -23,7 +23,7 @@ let _idbAvailable: boolean | null = null;
 export async function checkIdbAvailable(): Promise<boolean> {
   if (_idbAvailable != null) return _idbAvailable;
   try {
-    await runCommand('which', ['idb'], { timeoutMs: 3000 });
+    await runCommand(WHICH_COMMAND, ['idb'], { timeoutMs: 3000 });
     _idbAvailable = true;
   } catch {
     _idbAvailable = false;
@@ -42,7 +42,7 @@ export async function listIdbTargets(): Promise<IdbTarget[]> {
   const buf = await runCommand('idb', ['list-targets', '--json'], { timeoutMs: 10000 });
   const lines = buf
     .toString('utf8')
-    .split('\n')
+    .split(/\r?\n/)
     .filter((l) => l.trim().length > 0);
   const targets: IdbTarget[] = [];
   for (const line of lines) {

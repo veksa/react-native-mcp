@@ -83,7 +83,8 @@ export function showReport(directory: string, options: ShowReportOptions = {}): 
           if (platform() === 'darwin') {
             execSync(`open "${url}"`, { stdio: 'ignore' });
           } else if (platform() === 'win32') {
-            execSync(`start "${url}"`, { stdio: 'ignore' });
+            // start의 첫 인용 인자는 창 제목으로 해석된다 — 빈 제목을 먼저 넘겨야 URL이 열린다
+            execSync(`start "" "${url}"`, { stdio: 'ignore' });
           } else {
             execSync(`xdg-open "${url}"`, { stdio: 'ignore' });
           }

@@ -44,3 +44,6 @@ export function runCommand(
     }
   });
 }
+
+/** 실행 파일 탐색 명령 — win32는 which가 없으므로 where 사용. */
+export const WHICH_COMMAND = process.platform === 'win32' ? 'where' : 'which';

@@ -198,7 +198,7 @@ function checkCommand(
       .toString()
       .trim();
     // Extract first line, strip common prefixes
-    const firstLine = output.split('\n')[0] ?? output;
+    const firstLine = output.split(/\r?\n/)[0] ?? output;
     return { installed: true, version: firstLine };
   } catch {
     return { installed: false, version: null };
