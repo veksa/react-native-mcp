@@ -3,7 +3,7 @@
  * 디바이스 시리얼 자동 해석, adb 설치 확인, 명령 실행 래퍼.
  */
 
-import { runCommand } from './run-command.js';
+import { runCommand, WHICH_COMMAND } from './run-command.js';
 
 /* ─── adb 디바이스 정보 ─── */
 
@@ -23,7 +23,7 @@ let _adbAvailable: boolean | null = null;
 export async function checkAdbAvailable(): Promise<boolean> {
   if (_adbAvailable != null) return _adbAvailable;
   try {
-    await runCommand('which', ['adb'], { timeoutMs: 3000 });
+    await runCommand(WHICH_COMMAND, ['adb'], { timeoutMs: 3000 });
     _adbAvailable = true;
   } catch {
     _adbAvailable = false;
